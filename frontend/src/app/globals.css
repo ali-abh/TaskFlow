@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --accent-ring: #3b82f6;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+}
+
+.dark {
+  --bg: #0b1120;
+  --bg-card: #111827;
+  --bg-elevated: #1e293b;
+  --border: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  @apply antialiased;
+}
+
+/* Animated mesh background */
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-mesh::before,
+.bg-mesh::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  animation: float 18s ease-in-out infinite;
+}
+.bg-mesh::before {
+  width: 420px;
+  height: 420px;
+  background: var(--accent);
+  top: -10%;
+  left: -5%;
+  animation-delay: 0s;
+}
+.bg-mesh::after {
+  width: 380px;
+  height: 380px;
+  background: #8b5cf6;
+  bottom: -15%;
+  right: -8%;
+  animation-delay: -7s;
+  opacity: 0.3;
+}
+.dark .bg-mesh::before { opacity: 0.2; }
+.dark .bg-mesh::after { opacity: 0.15; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, 30px) scale(1.08); }
+  66% { transform: translate(-30px, 50px) scale(0.95); }
+}
+
+/* Subtle grid overlay */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.4;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+.dark .bg-grid { opacity: 0.15; }
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  @apply rounded-2xl shadow-sm;
+}
+.card-hover {
+  @apply transition-all duration-200;
+}
+.card-hover:hover {
+  border-color: var(--accent-ring);
+  box-shadow: 0 8px 30px -12px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  @apply rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 14px -4px var(--accent);
+}
+.btn-primary:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+.btn-ghost {
+  color: var(--text-muted);
+  @apply rounded-xl px-3 py-2 text-sm font-medium transition-colors;
+}
+.btn-ghost:hover {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-muted);
+  @apply text-sm font-medium transition-all duration-200 rounded-lg px-2 py-1.5 -ml-2;
+}
+.btn-back:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* Inputs */
+.input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  @apply w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-all duration-200;
+}
+.input:focus {
+  border-color: var(--accent-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.input::placeholder {
+  color: var(--text-subtle);
+}
+
+/* Status badges */
+.badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize;
+}
+.badge-todo { background: #f1f5f9; color: #475569; }
+.badge-in_progress { background: #dbeafe; color: #1d4ed8; }
+.badge-done { background: #d1fae5; color: #047857; }
+.dark .badge-todo { background: #1e293b; color: #94a3b8; }
+.dark .badge-in_progress { background: #1e3a5f; color: #60a5fa; }
+.dark .badge-done { background: #064e3b; color: #34d399; }
+
+/* Select / combobox */
+.select-trigger {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  @apply w-full rounded-xl px-3.5 py-2.5 text-sm text-left flex items-center justify-between outline-none transition-all duration-200 cursor-pointer;
+}
+.select-trigger:hover { border-color: var(--accent-ring); }
+.select-trigger:focus {
+  border-color: var(--accent-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.select-menu {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  @apply absolute z-50 mt-1.5 w-full rounded-xl shadow-xl overflow-hidden py-1;
+  animation: menuIn 0.15s ease-out;
+}
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.select-option {
+  @apply px-3.5 py-2.5 text-sm cursor-pointer flex items-center gap-2 transition-colors;
+  color: var(--text);
+}
+.select-option:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.select-option.selected {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Modal */
+.modal-backdrop {
+  @apply fixed inset-0 z-40 flex items-center justify-center p-4;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease;
+}
+.modal-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  @apply relative z-50 w-full max-w-md rounded-2xl shadow-2xl p-6;
+  animation: slideUp 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Page content above bg */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Prevent task cards from clipping open selects */
+.card.card-hover {
+  overflow: visible;
+}
+.select-menu {
+  z-index: 60 !important;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
